@@ -1,0 +1,58 @@
+[
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "company": "OpenAI",
+    "description": "دستیار هوشمند برای نوشتن، تحلیل و برنامه‌نویسی",
+    "status": "preview"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "company": "Anthropic",
+    "description": "نوشتن، بررسی اسناد و تحلیل متن",
+    "status": "coming-soon"
+  },
+  {
+    "id": "grok",
+    "name": "Grok",
+    "company": "xAI",
+    "description": "گفتگو، پژوهش و ایده‌پردازی",
+    "status": "coming-soon"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "company": "Google",
+    "description": "دستیار چندرسانه‌ای هوش مصنوعی",
+    "status": "coming-soon"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "company": "Anysphere",
+    "description": "محیط توسعه و برنامه‌نویسی هوشمند",
+    "status": "coming-soon"
+  },
+  {
+    "id": "canva",
+    "name": "Canva Pro",
+    "company": "Canva",
+    "description": "طراحی گرافیک و محتوای بصری",
+    "status": "coming-soon"
+  },
+  {
+    "id": "higgsfield",
+    "name": "Higgsfield",
+    "company": "Higgsfield, Inc",
+    "description": "تولید تصویر و ویدیو با هوش مصنوعی",
+    "status": "coming-soon"
+  },
+  {
+    "id": "x",
+    "name": "X Subscription",
+    "company": "X",
+    "description": "خدمات اشتراک پلتفرم ایکس",
+    "status": "coming-soon"
+  }
+]

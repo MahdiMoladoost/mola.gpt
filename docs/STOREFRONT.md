@@ -1,0 +1,3 @@
+# Storefront redesign
+
+Based on user-supplied reference screenshots. Independent MolaGPT logo and local original SVG artwork; product symbols are stylized illustrations, not official marks. Eight visible reference products: ChatGPT, Claude, Grok, Gemini, Cursor, Canva, Higgsfield, X. ChatGPT has a preview-only detail link, all other products are non-clickable and marked coming soon. Checkout disabled. No fake reviews, exchange rate, discounts, license badges or support promises. Home includes manual carousel, working local catalog search and filters, extension preview, guides, FAQ and footer. Browser and visual QA required before release.
