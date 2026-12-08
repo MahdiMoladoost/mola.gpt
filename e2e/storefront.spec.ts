@@ -63,3 +63,23 @@ test("public routes and health endpoint work without enabling real services",asy
   expect(health.ok()).toBeTruthy();
   expect(await health.json()).toMatchObject({status:"ok",mode:"preview",checkoutEnabled:false,smsEnabled:false});
 });
+
+test("refined header and hero stay accessible and responsive", async ({ page }) => {
+  await page.goto("/");
+  const header = page.locator(".store-header");
+  const hero = page.locator(".showcase");
+  await expect(header.getByRole("link", { name: "جستجوی محصولات", exact: true })).toBeVisible();
+  await expect(header.getByRole("link", { name: "ورود / ثبت‌نام" })).toHaveAttribute("href", "/login");
+  await expect(hero.getByRole("link", { name: "مشاهده محصولات" })).toHaveAttribute("href", "#products");
+  await hero.getByRole("button", { name: "اسلاید بعدی" }).click();
+  await expect(hero.getByRole("heading", { level: 1 })).toContainText("یک طرح ساده");
+  await hero.getByRole("button", { name: "اسلاید قبلی" }).click();
+  await expect(hero.getByRole("button", { name: "اسلاید ۱", exact: true })).toHaveAttribute("aria-pressed", "true");
+  for (const selector of [".store-header .store-nav", ".showcase", ".showcase-art", ".hero-controls"]) {
+    const bounds = await page.locator(selector).boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds!.x).toBeGreaterThanOrEqual(-1);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
+  }
+  await expect(hero.locator(".hero-note")).toContainText("حساب مستقل");
+});
