@@ -14,3 +14,15 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: molagpt-browser-qa
+          path: |
+            artifacts/browser/
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 7

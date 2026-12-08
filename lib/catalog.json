@@ -4,55 +4,63 @@
     "name": "ChatGPT",
     "company": "OpenAI",
     "description": "دستیار هوشمند برای نوشتن، تحلیل و برنامه‌نویسی",
-    "status": "preview"
+    "status": "preview",
+    "aliases": "چت جی پی تی چت‌جی‌پی‌تی چت جی‌پی‌تی پلاس"
   },
   {
     "id": "claude",
     "name": "Claude",
     "company": "Anthropic",
     "description": "نوشتن، بررسی اسناد و تحلیل متن",
-    "status": "coming-soon"
+    "status": "coming-soon",
+    "aliases": "کلود کلاود"
   },
   {
     "id": "grok",
     "name": "Grok",
     "company": "xAI",
     "description": "گفتگو، پژوهش و ایده‌پردازی",
-    "status": "coming-soon"
+    "status": "coming-soon",
+    "aliases": "گراک گروک"
   },
   {
     "id": "gemini",
     "name": "Gemini",
     "company": "Google",
     "description": "دستیار چندرسانه‌ای هوش مصنوعی",
-    "status": "coming-soon"
+    "status": "coming-soon",
+    "aliases": "جمینای جمنای جیمینی"
   },
   {
     "id": "cursor",
     "name": "Cursor",
     "company": "Anysphere",
     "description": "محیط توسعه و برنامه‌نویسی هوشمند",
-    "status": "coming-soon"
+    "status": "coming-soon",
+    "aliases": "کرسر کورسر"
   },
   {
     "id": "canva",
     "name": "Canva Pro",
     "company": "Canva",
     "description": "طراحی گرافیک و محتوای بصری",
-    "status": "coming-soon"
+    "status": "coming-soon",
+    "aliases": "کانوا کنوا"
   },
   {
     "id": "higgsfield",
     "name": "Higgsfield",
     "company": "Higgsfield, Inc",
     "description": "تولید تصویر و ویدیو با هوش مصنوعی",
-    "status": "coming-soon"
+    "status": "coming-soon",
+    "aliases": "هیگزفیلد هیگز فیلد"
   },
   {
     "id": "x",
     "name": "X Subscription",
     "company": "X",
     "description": "خدمات اشتراک پلتفرم ایکس",
-    "status": "coming-soon"
+    "status": "coming-soon",
+    "aliases": "ایکس توییتر"
   }
 ]

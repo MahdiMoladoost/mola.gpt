@@ -1,0 +1,65 @@
+import { test, expect } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+test("home renders local artwork, all products and no horizontal overflow", async ({page},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror", e=>errors.push(e.message));
+  const response=await page.goto("/");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page.locator("html")).toHaveAttribute("dir","rtl");
+  await expect(page.locator(".product-card")).toHaveCount(8);
+  await expect(page.locator(".product-card.future")).toHaveCount(7);
+  for(const image of await page.locator(".product-art img, .showcase-art img").all()){
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(()=>image.evaluate(el=> (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth>0)).toBe(true);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual((await page.viewportSize())!.width+1);
+  expect(errors).toEqual([]);
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await mkdir("artifacts/browser",{recursive:true});
+  await page.screenshot({path:"artifacts/browser/"+info.project.name+"-homepage.png",fullPage:true,animations:"disabled"});
+});
+test("future products cannot be opened and payment remains disabled",async({page})=>{
+  await page.goto("/");
+  await expect(page.locator(".product-card.future a")).toHaveCount(0);
+  for(const button of await page.locator(".product-card.future button").all())await expect(button).toBeDisabled();
+  await expect(page.getByRole("button",{name:"خرید هنوز فعال نیست"})).toBeDisabled();
+  await expect(page.locator(".product-card.current")).toContainText("۲۰۰٬۰۰۰");
+  await page.locator(".product-card.current a").click();
+  await expect(page).toHaveURL(/#plan$/);
+});
+test("catalog supports English, Persian and empty results",async({page})=>{
+  await page.goto("/");
+  const search=page.getByRole("searchbox");
+  await search.fill("Claude");
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await expect(page.locator(".product-card h3")).toHaveText("Claude");
+  await search.fill("چت‌جی‌پی‌تی");
+  await expect(page.locator(".product-card h3")).toHaveText("ChatGPT");
+  await search.fill("zznotfound");
+  await expect(page.locator(".empty-products")).toBeVisible();
+  await search.fill("");
+  await page.locator(".filter-tabs").getByRole("button",{name:"به‌زودی",exact:true}).click();
+  await expect(page.locator(".product-card")).toHaveCount(7);
+  await page.getByRole("button",{name:"طرح فعلی",exact:true}).click();
+  await expect(page.locator(".product-card")).toHaveCount(1);
+});
+test("carousel and FAQ controls work",async({page})=>{
+  await page.goto("/");
+  await page.getByRole("button",{name:"اسلاید ۲",exact:true}).click();
+  await expect(page.getByRole("heading",{level:1})).toContainText("یک طرح ساده");
+  await page.getByRole("button",{name:"اسلاید ۳",exact:true}).click();
+  await expect(page.getByRole("heading",{level:1})).toContainText("دسترسی آسان");
+  await page.locator("#faq summary").first().click();
+  await expect(page.locator("#faq details").first()).toHaveAttribute("open","");
+});
+test("public routes and health endpoint work without enabling real services",async({page,request})=>{
+  for(const path of ["/login","/dashboard","/support","/privacy"]){
+    const r=await page.goto(path);
+    expect(r?.ok()).toBeTruthy();
+    await expect(page.locator("h1")).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual((await page.viewportSize())!.width+1);
+  }
+  const health=await request.get("/api/health");
+  expect(health.ok()).toBeTruthy();
+  expect(await health.json()).toMatchObject({status:"ok",mode:"preview",checkoutEnabled:false,smsEnabled:false});
+});
