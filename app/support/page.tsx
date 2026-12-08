@@ -1,0 +1,1 @@
+export default function Support(){return <div className="wrap page"><section className="panel narrow"><h1>مرکز پشتیبانی</h1><p>پیگیری درخواست‌ها از طریق تیکت داخل پنل.</p><div className="notice">ثبت تیکت پس از پیاده‌سازی ورود امن و پایگاه داده فعال می‌شود.</div><button className="button primary full" disabled>ثبت تیکت جدید</button></section></div>}
