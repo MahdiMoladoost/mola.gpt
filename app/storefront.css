@@ -114,13 +114,13 @@ html::-webkit-scrollbar-thumb{background:#397467;border:2px solid #061b1e;border
 @media(min-width:901px){
   .store-header{padding-block:14px 0}
   .store-header .store-nav{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,1.8vw,28px);padding:6px clamp(18px,2vw,30px)}
-  .store-header .store-nav nav{justify-content:center;gap:clamp(14px,1.9vw,32px)}
+  .store-header .store-nav nav{justify-content:center;gap:clamp(12px,1.65vw,27px)}
   .store-header .search-link{width:clamp(145px,14vw,220px)}
   .store-header .gradient{min-height:38px;padding-inline:16px}
   body:has(.store-home .showcase.has-cinematic) .store-header{margin-bottom:-74px;background:linear-gradient(180deg,#031719d9 0%,#03171900 100%)}
   body:has(.store-home .showcase.has-cinematic) .store-header .store-nav{background:#041719ed;box-shadow:0 6px 24px #0003,inset 0 1px 0 #91ffdf0d}
   .store-home .showcase.has-cinematic{min-height:clamp(510px,42vw,650px);padding-top:104px;padding-bottom:58px}
-  .showcase .showcase-art.cinematic-ready .cinematic-art{position:absolute;inset:0 auto 0 0;width:84%;height:100%;object-fit:cover;object-position:left 50%;mask-image:linear-gradient(to right,#000 0%,#000 68%,#000b 82%,transparent 100%)}
+  .showcase .showcase-art.cinematic-ready .cinematic-art{position:absolute;inset:0 auto 0 0;width:84%;height:100%;object-fit:cover;object-position:left top;mask-image:linear-gradient(to right,#000 0%,#000 70%,#000b 85%,transparent 100%)}
 }
 @media(min-width:761px){
   .store-home .showcase{min-height:clamp(410px,37vw,570px);padding-block:30px 56px}
@@ -135,8 +135,8 @@ html::-webkit-scrollbar-thumb{background:#397467;border:2px solid #061b1e;border
   .showcase .hero-controls{padding-bottom:8px}
 }
 @media(min-width:901px){
-  .store-home .showcase.has-cinematic{min-height:clamp(510px,42vw,650px);padding:104px clamp(76px,9vw,175px) 58px}
-  .showcase.has-cinematic .hero-copy{width:49%;max-width:620px}
+  .store-home .showcase.has-cinematic{min-height:clamp(510px,42vw,650px);padding:94px clamp(76px,8.5vw,160px) 58px}
+  .showcase.has-cinematic .hero-copy{width:49%;max-width:600px}
   .showcase.has-cinematic .slide-arrow{top:calc(50% + 37px)}
 }
 @media(min-width:761px) and (max-width:900px){
@@ -147,4 +147,19 @@ html::-webkit-scrollbar-thumb{background:#397467;border:2px solid #061b1e;border
   .store-header .store-brand img{width:34px;height:34px}
   .store-header .store-brand{font-size:15px}
   .store-header .store-nav{min-height:0;border-radius:15px}
+}
+
+/* Final reference alignment: preserve the scene and keep all controls within safe areas. */
+@media(min-width:901px){
+  .store-header .store-nav{gap:clamp(12px,1.5vw,24px)}
+  .store-header .store-nav nav{justify-content:flex-start;padding-inline-start:clamp(12px,2.4vw,36px)}
+  .store-header .search-link{height:38px}
+  .showcase .hero-copy h1{line-height:1.28;margin-bottom:16px}
+  .showcase .hero-copy p{max-width:490px}
+  .showcase .store-actions{margin-top:20px}
+  .showcase.has-cinematic .slide-arrow{top:calc(50% + 24px)}
+  .showcase .slide-dots{direction:ltr}
+  .showcase .slide-dots button::after{width:9px;height:9px}
+  .showcase .slide-dots button.selected::after{width:9px;background:#1bc387}
+  .showcase .showcase-art.cinematic-ready .cinematic-art{width:81%;object-position:left top}
 }
