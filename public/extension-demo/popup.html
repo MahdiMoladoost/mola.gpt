@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>پلاگین مولا جی‌پی‌تی</title><link rel="stylesheet" href="popup.css"></head>
 <body><main>
-<header><img id="brand" src="../art/raster/mola-mark-v2.webp" alt="" width="42" height="42"><div><h1>مولا جی‌پی‌تی</h1><small dir="ltr">MolaGPT</small></div><span class="live"><i></i> فعال</span></header>
-<nav aria-label="بخش‌های پلاگین"><button type="button" data-tab="services" aria-pressed="true">سرویس‌ها</button><button type="button" data-tab="backup" aria-pressed="false">بکاپ گفتگو</button></nav>
-<section id="services"><p class="hint">سرویس مورد نظر را باز کنید.</p><div class="services">
-<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><b>ChatGPT</b><span>↗</span></a>
-<a href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><b>Claude</b><span>↗</span></a>
-<a href="https://grok.com/" target="_blank" rel="noopener noreferrer"><b>Grok</b><span>↗</span></a>
-<a href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer"><b>Midjourney</b><span>↗</span></a></div>
-<a id="dashboard" class="primary" href="https://molagpt.ir/dashboard" target="_blank" rel="noopener noreferrer">پنل مولا جی‌پی‌تی ←</a><a id="support" class="secondary" href="https://molagpt.ir/support" target="_blank" rel="noopener noreferrer">پشتیبانی</a></section>
+<header><div class="brand-icon"><img id="brand" src="../art/raster/mola-mark-v2.webp" alt="" width="44" height="44"></div><div class="brand-copy"><h1>مولا جی‌پی‌تی</h1><small dir="ltr">MolaGPT</small></div><span class="live"><i></i> آماده</span></header>
+<nav aria-label="بخش‌های پلاگین"><button type="button" data-tab="services" aria-pressed="true"><span aria-hidden="true">▦</span> سرویس‌ها</button><button type="button" data-tab="backup" aria-pressed="false"><span aria-hidden="true">▤</span> بکاپ گفتگو</button></nav>
+<section id="services"><div class="section-title"><strong>دستیار هوش مصنوعی شما</strong><small>۴ سرویس</small></div><div class="services">
+<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="service-icon gpt" aria-hidden="true">AI</span><span class="service-name"><b>ChatGPT</b><small>OpenAI</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><span class="service-icon claude" aria-hidden="true">✳</span><span class="service-name"><b>Claude</b><small>Anthropic</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a href="https://grok.com/" target="_blank" rel="noopener noreferrer"><span class="service-icon grok" aria-hidden="true">X</span><span class="service-name"><b>Grok</b><small>xAI</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer"><span class="service-icon mid" aria-hidden="true">M</span><span class="service-name"><b>Midjourney</b><small>Image AI</small></span><span class="arrow" aria-hidden="true">↗</span></a></div>
+<a id="dashboard" class="primary" href="https://molagpt.ir/dashboard" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▦</span> پنل مولا جی‌پی‌تی <span aria-hidden="true">←</span></a><a id="support" class="secondary" href="https://molagpt.ir/support" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> پشتیبانی <span aria-hidden="true">←</span></a></section>
 <section id="backup" hidden><label for="conversation">متن گفتگو</label><textarea id="conversation" rows="5" maxlength="100000" placeholder="متن گفتگوی خود را اینجا وارد کنید..."></textarea><p class="hint">فقط روی همین مرورگر ذخیره می‌شود؛ بدون دسترسی خودکار به حساب.</p><div class="backup-actions"><button id="save" type="button">ذخیره</button><button id="export" type="button">خروجی TXT</button><button id="clear" type="button">پاک کردن</button></div></section>
-<p id="status" role="status" aria-live="polite"></p><footer>بدون دریافت رمز عبور یا کوکی حساب</footer>
+<p id="status" role="status" aria-live="polite"></p><footer><span aria-hidden="true">◇</span> بدون دریافت رمز عبور یا کوکی حساب</footer>
 </main><script src="popup.js"></script></body></html>

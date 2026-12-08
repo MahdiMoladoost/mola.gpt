@@ -1,4 +1,5 @@
 "use strict";
+if(location.protocol.endsWith("-extension:"))document.documentElement.dataset.context="extension";
 const byId=id=>document.getElementById(id);
 const key="molagpt.manual-conversation.v1";
 const input=byId("conversation");
