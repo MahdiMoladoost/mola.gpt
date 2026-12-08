@@ -226,3 +226,48 @@ body:has(.store-home) .store-header{height:var(--home-header-height)}
   }
 }
 @media(prefers-reduced-motion:reduce){.showcase.has-cinematic .store-btn{transition:none}}
+
+/* MolaGPT navigation — animated perimeter, independent of the hero artwork. */
+@property --mola-neon-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes mola-neon-orbit{to{--mola-neon-angle:360deg}}
+.store-header .store-nav{position:relative;isolation:isolate;border-color:#24665b}
+.store-header .store-nav::before{
+  content:"";position:absolute;inset:-1px;padding:2px;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(from var(--mola-neon-angle),#16725d 0deg,#16725d 215deg,#24ffb7 260deg,#e1fff6 280deg,#24ffb7 291deg,#16725d 330deg);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+  animation:mola-neon-orbit 4s linear infinite;filter:drop-shadow(0 0 5px #21f4b9);
+}
+.store-header .store-nav::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 16px #10e4a126,inset 0 0 12px #10e4a10d}
+.store-header .store-nav nav{font-weight:500;gap:clamp(8px,1.3vw,23px)}
+.store-header .store-nav nav a{white-space:nowrap;position:relative}
+.store-header .store-nav nav a:hover,.store-header .store-nav nav a:focus-visible{color:#52ffbb;background:#0c392f}
+.store-header .channel-link{color:#e2fff4;border:1px solid #337d6d;border-radius:30px;background:#10312f;min-height:40px;padding:8px 14px;font-size:12px;gap:6px}
+.store-header .channel-link svg{width:17px;height:17px;flex:none;color:#55e8b3}
+.store-header .channel-link:hover{background:#155043;border-color:#55e8b3}
+.store-header .header-actions{gap:9px}
+@media(min-width:901px){
+  .store-header .store-nav nav{justify-content:center;padding-inline-start:0}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .store-header .store-nav{gap:10px;padding-inline:12px}
+  .store-header .store-nav nav{gap:7px;font-size:11px}
+  .store-header .store-nav nav a{padding-inline:3px}
+  .store-header .store-brand{font-size:15px}
+  .store-header .store-brand img{width:35px;height:35px}
+  .store-header .channel-link,.store-header .gradient{font-size:11px;padding-inline:9px;gap:4px}
+}
+@media(max-width:900px){
+  .store-header .store-nav nav{justify-content:flex-start;gap:12px;padding-inline:0}
+  .store-header .store-nav nav a{flex:none}
+  .store-header .header-actions{gap:5px}
+  .store-header .channel-link{min-height:36px;font-size:11px;padding:7px 10px}
+}
+@media(max-width:420px){
+  body:has(.store-home){--home-header-height:145px}
+  .store-header .store-nav{grid-template-columns:minmax(0,1fr);gap:3px;padding:7px 9px}
+  .store-header .store-brand{grid-column:1;grid-row:1;justify-self:center}
+  .store-header .header-actions{grid-column:1;grid-row:2;justify-self:center;margin:0}
+  .store-header .store-nav nav{grid-column:1;grid-row:3;justify-content:flex-start;gap:12px;width:100%;padding-block:3px}
+}
+@media(prefers-reduced-motion:reduce){.store-header .store-nav::before{animation:none}}

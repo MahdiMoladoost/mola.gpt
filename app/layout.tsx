@@ -5,14 +5,15 @@ export default function RootLayout({children}:Readonly<{children:React.ReactNode
     <Link className="store-brand" href="/" aria-label="صفحه اصلی مولا جی‌پی‌تی"><StoreBrandMark/><span>مولا جی‌پی‌تی<small>MolaGPT</small></span></Link>
     <nav aria-label="منوی اصلی">
       <Link href="/#products">محصولات</Link>
-      <Link href="/#extension">افزونه مرورگر</Link>
-      <Link href="/#guides">آموزش‌ها</Link>
-      <Link href="/support">پشتیبانی</Link>
+      <Link href="/#extension">پلاگین مولا جی‌پی‌تی</Link>
+      <Link href="/#guides">بلاگ</Link>
+      <Link href="/support">تماس با ما</Link>
+      <Link href="/#faq">سوالات متداول</Link>
     </nav>
     <div className="header-actions">
-      <Link className="search-link" href="/#catalog-search" aria-label="جستجوی محصولات"><span>جستجوی محصولات...</span><StoreIcon name="search"/></Link>
+      <Link className="store-btn channel-link" href="/channels"><StoreIcon name="globe"/>کانال‌های ما</Link>
       
-      <Link className="store-btn gradient" href="/login"><StoreIcon name="user"/>ورود / ثبت‌نام</Link>
+      <Link className="store-btn gradient" href="/login"><StoreIcon name="user"/>ورود و ثبت‌نام</Link>
     </div>
   </div>
 </header><main>{children}</main><footer className="store-footer"><div className="shell footer-grid"><div><Link className="store-brand" href="/"><StoreBrandMark/><span>مولا جی‌پی‌تی<small>MOLAGPT</small></span></Link><p>پلتفرم مستقل خدمات هوش مصنوعی با تمرکز بر تجربه کاربری ساده، حساب مستقل و پشتیبانی فارسی.</p></div><div><h3>دسترسی سریع</h3><Link href="/#products">محصولات</Link><Link href="/#extension">افزونه مرورگر</Link><Link href="/#guides">آموزش‌ها</Link></div><div><h3>خدمات مشتریان</h3><Link href="/dashboard">پنل مشتری</Link><Link href="/support">پشتیبانی</Link><Link href="/#faq">سوالات متداول</Link></div><div><h3>مولا جی‌پی‌تی</h3><Link href="/privacy">حریم خصوصی</Link><Link href="/#plan">شرایط طرح پیشنهادی</Link><span>molagpt.ir</span></div></div><div className="footer-bottom"><div className="shell">© ۱۴۰۵ مولا جی‌پی‌تی · نسخه پیش‌نمایش <span>سرویس مستقل؛ وابسته به OpenAI یا سایر ارائه‌دهندگان نیست.</span></div></div></footer></body></html>}

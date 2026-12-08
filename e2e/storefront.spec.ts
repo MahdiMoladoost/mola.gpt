@@ -53,7 +53,7 @@ test("carousel and FAQ controls work",async({page})=>{
   await expect(page.locator("#faq details").first()).toHaveAttribute("open","");
 });
 test("public routes and health endpoint work without enabling real services",async({page,request})=>{
-  for(const path of ["/login","/dashboard","/support","/privacy"]){
+  for(const path of ["/login","/dashboard","/support","/privacy","/channels"]){
     const r=await page.goto(path);
     expect(r?.ok()).toBeTruthy();
     await expect(page.locator("h1")).toBeVisible();
@@ -68,8 +68,8 @@ test("refined header and hero stay accessible and responsive", async ({ page }) 
   await page.goto("/");
   const header = page.locator(".store-header");
   const hero = page.locator(".showcase");
-  await expect(header.getByRole("link", { name: "جستجوی محصولات", exact: true })).toBeVisible();
-  await expect(header.getByRole("link", { name: "ورود / ثبت‌نام" })).toHaveAttribute("href", "/login");
+  await expect(page.getByRole("searchbox", { name: "جستجوی محصولات" })).toBeVisible();
+  await expect(header.getByRole("link", { name: "ورود و ثبت‌نام" })).toHaveAttribute("href", "/login");
   await expect(hero.getByRole("link", { name: "مشاهده محصولات" })).toHaveAttribute("href", "#products");
   await hero.getByRole("button", { name: "اسلاید بعدی" }).click();
   await expect(hero.getByRole("heading", { level: 1 })).toContainText("یک طرح ساده");
@@ -170,4 +170,20 @@ test("cinematic image itself covers the complete hero on every viewport",async({
   expect(actual.dx).toBeLessThan(2);expect(actual.dy).toBeLessThan(2);
   expect(actual.dw).toBeLessThan(2);expect(actual.dh).toBeLessThan(2);
   expect(actual.fit).toBe("cover");expect(actual.mask).toBe("none");
+});
+
+test("requested header links and animated perimeter are present",async({page})=>{
+  await page.goto("/");
+  const nav=page.getByRole("navigation",{name:"منوی اصلی"});
+  const expected=[["محصولات","/#products"],["پلاگین مولا جی‌پی‌تی","/#extension"],["بلاگ","/#guides"],["تماس با ما","/support"],["سوالات متداول","/#faq"]];
+  await expect(nav.getByRole("link")).toHaveCount(expected.length);
+  for(const [name,href] of expected)await expect(nav.getByRole("link",{name,exact:true})).toHaveAttribute("href",href);
+  const header=page.locator(".store-header");
+  await expect(header.getByRole("link",{name:"کانال‌های ما"})).toHaveAttribute("href","/channels");
+  const frame=header.locator(".store-nav");
+  expect(await frame.evaluate(el=>getComputedStyle(el,"::before").animationName)).toBe("mola-neon-orbit");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  expect(await frame.evaluate(el=>getComputedStyle(el,"::before").animationName)).toBe("none");
+  await header.getByRole("link",{name:"کانال‌های ما"}).click();
+  await expect(page.getByRole("heading",{level:1,name:"کانال‌های ما"})).toBeVisible();
 });

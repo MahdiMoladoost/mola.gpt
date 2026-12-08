@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Channels(){return <div className="wrap page"><section className="panel narrow"><h1>کانال‌های ما</h1><p>لینک کانال‌های رسمی مولا جی‌پی‌تی پس از تأیید و معرفی مالک سایت در این صفحه منتشر می‌شود.</p><div className="notice">در حال حاضر هیچ کانال رسمی در سایت ثبت نشده است.</div><Link className="button outline full" href="/">بازگشت به صفحه اصلی</Link></section></div>}
