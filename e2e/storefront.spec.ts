@@ -151,3 +151,23 @@ test("first viewport contains header and hero only; plan is below the fold", asy
   await page.locator("#plan").scrollIntoViewIfNeeded();
   await expect(page.locator("#plan")).toBeInViewport();
 });
+
+test("cinematic image itself covers the complete hero on every viewport",async({page})=>{
+  // Exercise the real asset layout even in CI checkouts without local raster assets.
+  await page.route("**/art/raster/hero-cinematic-v2.webp",route=>route.fulfill({
+    status:200,contentType:"image/png",
+    body:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=","base64")
+  }));
+  await page.goto("/");
+  const hero=page.locator(".showcase");
+  await expect(hero).toHaveAttribute("data-artwork","cinematic");
+  const actual=await hero.locator(".cinematic-art").evaluate(img=>{
+    const rect=img.getBoundingClientRect();
+    const hero=img.closest(".showcase")!.getBoundingClientRect();
+    const css=getComputedStyle(img);
+    return {dx:Math.abs(rect.x-hero.x),dy:Math.abs(rect.y-hero.y),dw:Math.abs(rect.width-hero.width),dh:Math.abs(rect.height-hero.height),fit:css.objectFit,mask:css.maskImage};
+  });
+  expect(actual.dx).toBeLessThan(2);expect(actual.dy).toBeLessThan(2);
+  expect(actual.dw).toBeLessThan(2);expect(actual.dh).toBeLessThan(2);
+  expect(actual.fit).toBe("cover");expect(actual.mask).toBe("none");
+});
