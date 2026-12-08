@@ -163,3 +163,31 @@ html::-webkit-scrollbar-thumb{background:#397467;border:2px solid #061b1e;border
   .showcase .slide-dots button.selected::after{width:9px;background:#1bc387}
   .showcase .showcase-art.cinematic-ready .cinematic-art{width:81%;object-position:left top}
 }
+
+/* First screen: the header and hero occupy the entire browser viewport.
+   Keep the following sections in normal document flow for scrolling. */
+body:has(.store-home){--home-header-height:74px}
+body:has(.store-home) .store-header{height:var(--home-header-height)}
+.store-home .showcase,.store-home .showcase.has-cinematic{
+  min-height:calc(100vh - var(--home-header-height));
+  min-height:calc(100dvh - var(--home-header-height));
+}
+@media(min-width:901px){
+  body:has(.store-home .showcase.has-cinematic) .store-header{
+    margin-bottom:calc(-1 * var(--home-header-height));
+  }
+  .store-home .showcase.has-cinematic{
+    min-height:100vh;
+    min-height:100dvh;
+  }
+}
+@media(max-width:900px){
+  body:has(.store-home){--home-header-height:104px}
+  body:has(.store-home) .store-header{display:flex;align-items:flex-start}
+  body:has(.store-home) .store-header .store-nav{margin-inline:auto}
+}
+@media(max-width:760px){
+  .store-home .showcase,.store-home .showcase.has-cinematic{
+    align-content:center;
+  }
+}

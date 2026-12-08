@@ -133,3 +133,21 @@ test("wide desktop hero keeps navigation compact and copy clear", async ({page})
   expect(copy!.x+copy!.width).toBeLessThanOrEqual(arrow!.x);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1921);
 });
+
+test("first viewport contains header and hero only; plan is below the fold", async ({page,request})=>{
+  const available=(await request.get("/art/raster/hero-cinematic-v2.webp")).ok();
+  await page.goto("/");
+  const hero=page.locator(".showcase");
+  await expect(hero).toHaveAttribute("data-artwork",available?"cinematic":"fallback");
+  await page.evaluate(()=>document.fonts.ready);
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+  const result=await page.evaluate(()=>{
+    const hero=document.querySelector(".showcase")!.getBoundingClientRect();
+    const plan=document.querySelector("#plan")!.getBoundingClientRect();
+    return {heroBottom:hero.bottom,planTop:plan.top,viewport:window.innerHeight};
+  });
+  expect(result.heroBottom).toBeGreaterThanOrEqual(result.viewport-1);
+  expect(result.planTop).toBeGreaterThanOrEqual(result.viewport-1);
+  await page.locator("#plan").scrollIntoViewIfNeeded();
+  await expect(page.locator("#plan")).toBeInViewport();
+});
