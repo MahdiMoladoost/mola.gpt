@@ -206,3 +206,21 @@ test("requested header links and animated perimeter are present",async({page})=>
   await header.getByRole("link",{name:"کانال‌های ما"}).click();
   await expect(page.getByRole("heading",{level:1,name:"کانال‌های ما"})).toBeVisible();
 });
+
+test("midnight emerald purchase section preserves preview-only checkout and fits viewport",async({page})=>{
+  await page.goto("/");
+  const zone=page.locator(".plan-zone");
+  const plan=zone.locator("#plan");
+  await expect(plan.getByRole("heading",{name:"خرید سریع هوش مصنوعی"})).toBeVisible();
+  await expect(plan.locator(".quick-fields > div")).toHaveCount(3);
+  await expect(plan.locator(".price")).toContainText("۲۰۰٬۰۰۰");
+  await expect(plan.getByRole("button",{name:"خرید هنوز فعال نیست"})).toBeDisabled();
+  await expect(plan.locator(".plan-disclaimer")).toContainText("تأیید نشده");
+  await expect(zone.locator(".benefit-strip > div")).toHaveCount(4);
+  const bounds=await zone.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBeGreaterThanOrEqual(-1);
+  expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width+1);
+  expect(await zone.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain("gradient");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width+1);
+});

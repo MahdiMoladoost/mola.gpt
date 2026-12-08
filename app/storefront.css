@@ -298,3 +298,70 @@ body:has(.store-home) .store-header{height:var(--home-header-height)}
   .store-header .store-nav nav{grid-column:1;grid-row:3;justify-content:flex-start;gap:12px;width:100%;padding-block:3px}
 }
 
+
+/* Midnight Emerald: continuous dark purchase zone below the cinematic first screen. */
+.store-home .showcase{margin-bottom:0}
+.store-home .plan-zone{
+  position:relative;isolation:isolate;padding:clamp(36px,5vw,76px) 0 clamp(32px,4vw,56px);
+  color:#eaf8f3;background:radial-gradient(ellipse at 86% 12%,#0b3930 0%,transparent 42%),radial-gradient(ellipse at 12% 75%,#093029 0%,transparent 44%),linear-gradient(180deg,#031619,#071d22 74%,#081d22);
+}
+.plan-zone .plan-shell{max-width:1390px}
+.plan-zone .plan-heading{text-align:center;margin:0 auto 30px}
+.plan-zone .plan-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#7ce6bc;font-size:12px}
+.plan-zone .plan-eyebrow>span,.plan-zone .plan-preview>span{width:7px;height:7px;flex:none;border-radius:50%;background:#32e7a5;box-shadow:0 0 9px #26d89b85}
+.plan-zone .plan-heading h2{color:#f4fffb;font-size:clamp(24px,2.5vw,38px);line-height:1.55;margin:9px 0 5px}
+.plan-zone em{font-style:normal;color:#42e3a8}
+.plan-zone .plan-heading p{color:#a7c7bf;font-size:14px;margin:0}
+.plan-zone .quick-plan{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) minmax(0,260px);align-items:stretch;gap:0;border:1px solid #367064;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#102e31,#0a2026 65%,#102b2b);box-shadow:0 16px 42px #0005,0 0 26px #23dca40b,inset 0 1px 0 #b0fbe212}
+.plan-zone .quick-intro{position:relative;min-width:0;padding:24px;background:radial-gradient(ellipse at 75% 15%,#17634d99,transparent 70%),linear-gradient(145deg,#123b34,#0b282b);border-inline-end:1px solid #31584e}
+.plan-zone .quick-icon{width:48px;height:48px;border-radius:14px;color:#7bffca;background:#1a5446;border:1px solid #459b7c;box-shadow:0 0 20px #26e3a21a}
+.plan-zone .quick-icon svg{width:24px;height:24px}
+.plan-zone .plan-tag{align-self:flex-start;color:#9be7ce;font-size:11px;margin-top:12px}
+.plan-zone .quick-intro h2{font-size:clamp(22px,2vw,29px);line-height:1.45;margin:6px 0 10px;color:#f1fff8}
+.plan-zone .quick-intro p{font-size:12px;color:#a8c9bf;line-height:1.9}
+.plan-zone .quick-body{padding:26px 24px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.plan-zone .quick-fields{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan-zone .quick-fields>div{min-width:0;gap:9px}
+.plan-zone .quick-fields span{color:#aecac4;font-size:12px}
+.plan-zone .quick-fields strong{display:flex;align-items:center;gap:9px;min-height:56px;padding:12px;color:#eefbf7;background:#071c22;border:1px solid #31564f;border-radius:12px;font-size:13px;font-weight:400;line-height:1.65}
+.plan-zone .quick-fields strong svg{color:#54e4b0;flex:none;width:18px;height:18px}
+.plan-zone .quick-fields strong b{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.plan-zone .plan-disclaimer{display:flex;align-items:flex-start;gap:8px;color:#a8c1bb;border-top:1px solid #294944;margin:20px 0 0;padding-top:15px;line-height:1.9;font-size:12px}
+.plan-zone .plan-disclaimer svg{color:#71dcb4;flex:none;width:16px;height:16px;margin-top:3px}
+.plan-zone .quick-bottom{margin:0;padding:23px 20px;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:11px;background:linear-gradient(150deg,#123a32,#0a2227);border-inline-start:1px solid #31584e}
+.plan-zone .plan-preview{display:flex;align-items:center;gap:7px;font-size:11px;color:#9bd5c3}
+.plan-zone .small-muted{color:#aecac4}
+.plan-zone .price{color:#5bf0b5;font-size:clamp(26px,2.35vw,35px);line-height:1.45;white-space:nowrap;letter-spacing:0}
+.plan-zone .price small{color:#cee6dc;font-size:12px}
+.plan-zone .quick-bottom .store-btn:disabled{min-height:46px;color:#9fbdb3;background:#183c35;border:1px solid #416f61;border-radius:12px;opacity:1;font-size:13px;padding:9px 12px;box-shadow:none}
+.plan-zone .quick-bottom .store-btn svg{width:17px;height:17px}
+.plan-zone .quick-bottom>small{font-size:11px;line-height:1.8;color:#96b5ae}
+.plan-zone .benefit-strip{margin-top:20px;padding:0;gap:12px;border:0;background:none;grid-template-columns:repeat(4,minmax(0,1fr))}
+.plan-zone .benefit-strip>div{min-width:0;padding:15px 13px;border:1px solid #294d48;border-radius:15px;background:linear-gradient(140deg,#102d2d,#0b2327);box-shadow:0 5px 16px #0002}
+.plan-zone .mini-icon{width:40px;height:40px;background:#133e34;border:1px solid #2e6957;color:#65e8b6;border-radius:12px}
+.plan-zone .mini-icon svg{width:20px;height:20px}
+.plan-zone .benefit-strip strong{color:#eaf8f2;font-size:13px}
+.plan-zone .benefit-strip small{color:#a2c2b9;font-size:11px;line-height:1.8}
+@media(max-width:1100px){
+  .plan-zone .quick-plan{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+  .plan-zone .quick-bottom{grid-column:1/-1;border-inline-start:0;border-top:1px solid #31584e;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .plan-zone .quick-bottom>small{flex-basis:100%}
+  .plan-zone .benefit-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .store-home .plan-zone{padding:32px 0}
+  .plan-zone .plan-heading{margin-bottom:20px}
+  .plan-zone .plan-heading p{font-size:12px}
+  .plan-zone .quick-plan{grid-template-columns:minmax(0,1fr);border-radius:18px}
+  .plan-zone .quick-intro{padding:19px;border-inline-end:0;border-bottom:1px solid #31584e}
+  .plan-zone .quick-intro h2 br{display:none}
+  .plan-zone .quick-intro h2 em{margin-inline-start:6px}
+  .plan-zone .quick-body{padding:17px}
+  .plan-zone .quick-fields{grid-template-columns:minmax(0,1fr);gap:10px}
+  .plan-zone .quick-fields strong{min-height:45px;padding:9px 12px}
+  .plan-zone .quick-bottom{padding:17px;flex-direction:column;align-items:stretch}
+  .plan-zone .benefit-strip{gap:8px;margin-top:12px}
+  .plan-zone .benefit-strip>div{padding:11px;gap:8px;align-items:flex-start;flex-direction:column}
+  .plan-zone .mini-icon{width:34px;height:34px}
+}
+@media(max-width:350px){.plan-zone .benefit-strip{grid-template-columns:minmax(0,1fr)}}
