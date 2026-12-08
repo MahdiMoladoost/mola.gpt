@@ -91,7 +91,7 @@ test("cinematic asset uses full-bleed desktop placement when installed", async (
   await expect(hero).toHaveAttribute("data-artwork",available?"cinematic":"fallback");
   if(available && page.viewportSize()!.width>760){
     const bounds=await hero.boundingBox();
-    const art=await hero.locator(".cinematic-art").boundingBox();
+    const art=await hero.locator(".showcase-art").boundingBox();
     expect(bounds).not.toBeNull();expect(art).not.toBeNull();
     expect(Math.abs(bounds!.width-art!.width)).toBeLessThan(2);
     expect(Math.abs(bounds!.x-art!.x)).toBeLessThan(2);
@@ -115,4 +115,21 @@ test("header and cinematic copy do not collide at wide viewports", async ({page}
   const arrow=await page.locator(".showcase .slide-arrow.prev").boundingBox();
   expect(heading).not.toBeNull();expect(arrow).not.toBeNull();
   if(page.viewportSize()!.width>760)expect(heading!.x+heading!.width).toBeLessThanOrEqual(arrow!.x+1);
+});
+
+test("wide desktop hero keeps navigation compact and copy clear", async ({page})=>{
+  await page.setViewportSize({width:1920,height:800});
+  await page.goto("/");
+  const nav=page.locator(".store-header nav");
+  const links=await nav.locator("a").all();
+  const boxes=await Promise.all(links.map(link=>link.boundingBox()));
+  expect(boxes.every(Boolean)).toBe(true);
+  const span=Math.max(...boxes.map(b=>b!.x+b!.width))-Math.min(...boxes.map(b=>b!.x));
+  expect(span).toBeLessThan(570);
+  const hero=page.locator(".showcase");
+  const copy=await hero.locator(".hero-copy").boundingBox();
+  const arrow=await hero.locator(".slide-arrow.prev").boundingBox();
+  expect(copy).not.toBeNull();expect(arrow).not.toBeNull();
+  expect(copy!.x+copy!.width).toBeLessThanOrEqual(arrow!.x);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1921);
 });

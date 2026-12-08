@@ -102,7 +102,7 @@
 @media(max-width:900px){.store-header .store-nav{width:calc(100% - 28px);grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:9px 12px 5px}.store-header .store-nav nav{grid-column:1/-1;grid-row:2;justify-content:space-around;overflow-x:auto;gap:10px}.store-home .showcase{padding-inline:58px}.showcase.has-cinematic .hero-copy{width:53%}.showcase .store-btn{padding:9px 14px;font-size:12px}}
 @media(max-width:760px){.store-header{padding-top:7px}.store-header .store-nav{width:calc(100% - 20px);border-radius:15px;min-height:0;padding:7px 9px 4px}.store-header .store-brand{font-size:15px;gap:6px}.store-header .store-brand img{width:34px;height:34px}.store-header .store-brand small{font-size:10px}.store-header .header-actions{gap:5px}.store-header .gradient{font-size:11px;padding:7px 10px;min-height:36px}.store-header .search-link{width:36px;min-width:36px;height:36px;padding:0;justify-content:center}.store-header .search-link span{display:none}.store-header .store-nav nav{justify-content:flex-start;gap:14px}.store-home .showcase,.store-home .showcase.has-cinematic{grid-template-columns:minmax(0,1fr);padding:26px 20px 55px;gap:15px;min-height:0;justify-items:stretch}.showcase .hero-copy,.showcase.has-cinematic .hero-copy{width:100%;max-width:none;text-align:center}.showcase .hero-copy h1{font-size:clamp(27px,7vw,37px);margin:0 0 12px}.showcase .hero-copy p{font-size:14px}.showcase .store-actions{margin-top:17px;gap:9px}.showcase .store-btn{font-size:12px;padding:9px 12px}.showcase .showcase-art,.showcase .showcase-art.cinematic-ready{position:relative;inset:auto;z-index:0;aspect-ratio:16/10;width:100%;height:auto}.showcase .showcase-art.cinematic-ready .cinematic-art{object-fit:cover;object-position:18% center;border-radius:12px}.showcase.has-cinematic::after{display:none}.showcase .slide-arrow{top:auto;bottom:10px;transform:none;width:38px;height:38px}.showcase .slide-arrow.prev{right:20px}.showcase .slide-arrow.next{left:20px}.showcase .hero-controls{padding-bottom:7px}}
 
-/* Reference refinement: preserve full laptop silhouette at wide desktop ratios. */
+/* Concept 02: continuous desktop composition, including the floating navigation. */
 html{scrollbar-width:thin;scrollbar-color:#397467 #061b1e}
 html::-webkit-scrollbar{width:8px}
 html::-webkit-scrollbar-track{background:#061b1e}
@@ -113,23 +113,35 @@ html::-webkit-scrollbar-thumb{background:#397467;border:2px solid #061b1e;border
 .store-header .store-nav nav{font-weight:500}
 @media(min-width:901px){
   .store-header{padding-block:14px 0}
-  .store-header .store-nav{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,2.1vw,36px);padding:6px clamp(18px,2vw,30px)}
-  .store-header .store-nav nav{justify-content:space-evenly;gap:clamp(8px,1.3vw,24px)}
-  .store-header .search-link{width:clamp(145px,15vw,220px)}
+  .store-header .store-nav{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,1.8vw,28px);padding:6px clamp(18px,2vw,30px)}
+  .store-header .store-nav nav{justify-content:center;gap:clamp(14px,1.9vw,32px)}
+  .store-header .search-link{width:clamp(145px,14vw,220px)}
   .store-header .gradient{min-height:38px;padding-inline:16px}
+  body:has(.store-home .showcase.has-cinematic) .store-header{margin-bottom:-74px;background:linear-gradient(180deg,#031719d9 0%,#03171900 100%)}
+  body:has(.store-home .showcase.has-cinematic) .store-header .store-nav{background:#041719ed;box-shadow:0 6px 24px #0003,inset 0 1px 0 #91ffdf0d}
+  .store-home .showcase.has-cinematic{min-height:clamp(510px,42vw,650px);padding-top:104px;padding-bottom:58px}
+  .showcase .showcase-art.cinematic-ready .cinematic-art{position:absolute;inset:0 auto 0 0;width:84%;height:100%;object-fit:cover;object-position:left 50%;mask-image:linear-gradient(to right,#000 0%,#000 68%,#000b 82%,transparent 100%)}
 }
 @media(min-width:761px){
   .store-home .showcase{min-height:clamp(410px,37vw,570px);padding-block:30px 56px}
   .store-home .showcase.has-cinematic{background:radial-gradient(ellipse at 18% 44%,#063b33 0%,#03181c 48%,#031319 85%)}
-  .showcase .showcase-art.cinematic-ready .cinematic-art{object-fit:contain;object-position:left center;mask-image:linear-gradient(to right,#000 0%,#000 46%,#0008 58%,transparent 76%)}
   .showcase.has-cinematic::after{background:linear-gradient(270deg,#03131910 0%,transparent 42%)}
-  .showcase.has-cinematic .hero-copy{width:46%;max-width:560px;text-align:right}
-  .showcase .hero-copy h1{font-size:clamp(31px,3.15vw,49px);line-height:1.42;margin:0 0 16px}
-  .showcase .hero-copy p{margin:0;max-width:500px;line-height:1.9;font-size:clamp(14px,1.12vw,17px)}
+  .showcase.has-cinematic .hero-copy{width:48%;max-width:620px;text-align:right}
+  .showcase .hero-copy h1{font-size:clamp(31px,3.35vw,52px);line-height:1.32;margin:0 0 18px}
+  .showcase .hero-copy p{margin:0;max-width:510px;line-height:1.85;font-size:clamp(14px,1.16vw,18px)}
   .showcase .store-actions{justify-content:flex-start;margin-top:22px;gap:12px}
-  .showcase .store-btn{min-height:43px;padding:8px 19px;font-size:13px}
+  .showcase .store-btn{min-height:44px;padding:8px 20px;font-size:13px}
   .showcase .slide-arrow{width:37px;height:37px}
   .showcase .hero-controls{padding-bottom:8px}
+}
+@media(min-width:901px){
+  .store-home .showcase.has-cinematic{min-height:clamp(510px,42vw,650px);padding:104px clamp(76px,9vw,175px) 58px}
+  .showcase.has-cinematic .hero-copy{width:49%;max-width:620px}
+  .showcase.has-cinematic .slide-arrow{top:calc(50% + 37px)}
+}
+@media(min-width:761px) and (max-width:900px){
+  .showcase .showcase-art.cinematic-ready .cinematic-art{object-fit:cover;object-position:left center;mask-image:linear-gradient(to right,#000 0%,#000 48%,transparent 80%)}
+  .showcase.has-cinematic .hero-copy{width:53%}
 }
 @media(max-width:760px){
   .store-header .store-brand img{width:34px;height:34px}
