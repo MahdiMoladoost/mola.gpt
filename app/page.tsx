@@ -14,7 +14,7 @@ return <div className="store-home"><section className="shell showcase" aria-labe
     <div className="store-actions"><a className="store-btn dark" href={current.href}>{current.action}<StoreIcon name="left"/></a><Link className="store-btn light" href="/dashboard"><StoreIcon name="user"/>پنل مشتری</Link></div>
     <div className="hero-note"><span><StoreIcon name="shield"/>حساب مستقل</span><span><StoreIcon name="check"/>قیمت شفاف</span><span><StoreIcon name="globe"/>رابط فارسی</span></div>
   </div>
-  <div className="showcase-art"><img src={art(current.art)} alt={current.alt} width="1200" height="800" fetchPriority="high"/></div>
+  <div className="showcase-art"><img key={current.art} src={art(current.art)} alt={current.alt} width="1200" height="800" fetchPriority="high"/><img className="cinematic-art" src="/art/raster/hero-cinematic.webp" alt="" aria-hidden="true" width="1648" height="928" fetchPriority="high" onLoad={e=>e.currentTarget.parentElement?.classList.add("cinematic-ready")} onError={e=>e.currentTarget.parentElement?.classList.remove("cinematic-ready")}/></div>
   <div className="hero-controls">
     <span className="hero-index" aria-hidden="true">{fa(slide+1)} / {fa(slides.length)}</span>
     <button className="slide-arrow prev" onClick={()=>move(-1)} aria-label="اسلاید قبلی"><StoreIcon name="right"/></button>
