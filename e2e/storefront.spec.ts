@@ -83,3 +83,20 @@ test("refined header and hero stay accessible and responsive", async ({ page }) 
   }
   await expect(hero.locator(".hero-note")).toContainText("حساب مستقل");
 });
+
+test("cinematic asset uses full-bleed desktop placement when installed", async ({page,request})=>{
+  const available=(await request.get("/art/raster/hero-cinematic-v2.webp")).ok();
+  await page.goto("/");
+  const hero=page.locator(".showcase");
+  await expect(hero).toHaveAttribute("data-artwork",available?"cinematic":"fallback");
+  if(available && page.viewportSize()!.width>760){
+    const bounds=await hero.boundingBox();
+    const art=await hero.locator(".cinematic-art").boundingBox();
+    expect(bounds).not.toBeNull();expect(art).not.toBeNull();
+    expect(Math.abs(bounds!.width-art!.width)).toBeLessThan(2);
+    expect(Math.abs(bounds!.x-art!.x)).toBeLessThan(2);
+  }
+  const box=await hero.boundingBox(), arrow=await hero.locator(".slide-arrow.prev").boundingBox();
+  expect(box).not.toBeNull();expect(arrow).not.toBeNull();
+  expect(box!.x+box!.width-arrow!.x-arrow!.width).toBeLessThan(45);
+});
