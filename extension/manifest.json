@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "MolaGPT",
-  "version": "0.1.0",
-  "description": "Independent MolaGPT dashboard shortcuts. No account session access.",
+  "version": "0.2.0",
+  "description": "Independent AI shortcuts and manual local chat backups.",
   "action": {
     "default_popup": "popup.html"
   }

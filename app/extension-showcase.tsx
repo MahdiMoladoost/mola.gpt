@@ -1,12 +1,19 @@
 "use client";
 import {useState} from "react";
+import {StoreBrandMark} from "./store-brand-mark";
+import {StoreIcon} from "./store-icon";
 import "./extension-showcase.css";
 export function ExtensionShowcase(){
-  const [unavailable,setUnavailable]=useState(false);
-  return <figure className="plugin-visual extension-showcase">
-    <div className="extension-art-frame">
-      {!unavailable?<img className="extension-art" src="/art/raster/mola-extension-showcase.webp" alt="تصویر مفهومی افزونه مولا جی‌پی‌تی در مرورگر، با لوگوی زمردی" width="1536" height="1024" loading="lazy" decoding="async" onError={()=>setUnavailable(true)}/>:<div className="extension-art-placeholder">تصویر معرفی افزونه پس از نصب بسته گرافیکی نمایش داده می‌شود.</div>}
+  const [open,setOpen]=useState(true);
+  return <div id="extension-live" className="plugin-visual extension-showcase">
+    <div className="extension-live-label"><span><i/> نمایش زنده افزونه</span><small dir="ltr">MolaGPT</small></div>
+    <div className="mola-browser">
+      <div className="mola-browser-tab" dir="ltr"><i/><i/><i/><span>New Tab</span></div>
+      <div className="mola-browser-toolbar" dir="ltr"><span aria-hidden="true">‹　›　↻</span><span className="mola-address">molagpt.ir</span><button type="button" aria-label="باز و بسته کردن افزونه مولا جی‌پی‌تی" aria-expanded={open} onClick={()=>setOpen(v=>!v)}><StoreBrandMark/></button></div>
+      <div className="mola-browser-content">
+        {open?<iframe title="رابط زنده افزونه مولا جی‌پی‌تی" src="/extension-demo/popup.html"/>:<button className="mola-reopen" type="button" onClick={()=>setOpen(true)}><StoreIcon name="extension"/> باز کردن پلاگین</button>}
+      </div>
     </div>
-    <figcaption className="extension-art-caption"><span>پیش‌نمایش طراحی افزونه</span><small>نسخه نهایی هنوز منتشر نشده است.</small></figcaption>
-  </figure>;
+    <div className="extension-live-label"><small>رابط واقعی؛ بدون اتصال به نشست کاربران</small><span dir="ltr">Chrome / Edge</span></div>
+  </div>;
 }
