@@ -1,0 +1,2 @@
+Shabnam.woff2 copied unchanged from MahdiMoladoost/noorvista/public/assets/fonts/Shabnam.woff2. Blob: 986efc079d5bed34e393e43597c9e8b5911067ba
+Upstream license: https://github.com/rastikerdar/shabnam-font/blob/master/LICENSE
