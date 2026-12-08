@@ -186,11 +186,13 @@ test("requested header links and animated perimeter are present",async({page})=>
   await expect(track).toHaveAttribute("aria-hidden","true");
   await expect(runner).toHaveAttribute("pathLength","1000");
   expect(await runner.evaluate(el=>getComputedStyle(el).animationName)).toBe("mola-neon-orbit");
-  expect(await runner.evaluate(el=>getComputedStyle(el).animationDuration)).toBe("2.2s");
+  expect(await runner.evaluate(el=>getComputedStyle(el).animationDuration)).toBe("8s");
   expect(await runner.evaluate(el=>parseFloat(getComputedStyle(el).strokeWidth))).toBe(1);
   const trail=track.locator(".neon-trail");
   expect(await trail.evaluate(el=>parseFloat(getComputedStyle(el).strokeWidth))).toBe(1);
   expect(await trail.evaluate(el=>parseFloat(getComputedStyle(el).strokeDasharray))).toBe(20);
+  expect(await trail.evaluate(el=>parseFloat(getComputedStyle(el).strokeOpacity))).toBeCloseTo(0.48);
+  expect(await runner.evaluate(el=>getComputedStyle(el).animationTimingFunction)).toBe("linear");
 
   const initialOffset=await runner.evaluate(el=>getComputedStyle(el).strokeDashoffset);
   await expect.poll(()=>runner.evaluate(el=>getComputedStyle(el).strokeDashoffset)).not.toBe(initialOffset);

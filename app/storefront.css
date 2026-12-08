@@ -228,7 +228,7 @@ body:has(.store-home) .store-header{height:var(--home-header-height)}
 @media(prefers-reduced-motion:reduce){.showcase.has-cinematic .store-btn{transition:none}}
 
 /* MolaGPT navigation — animated perimeter, independent of the hero artwork. */
-/* Constant-speed light runner: normalized SVG stroke length follows the real rounded frame. */
+/* Refined border beam: a thin luminous head and softly graded tail, with a calm eight-second lap. */
 @keyframes mola-neon-orbit{
   from{stroke-dashoffset:var(--neon-start)}
   to{stroke-dashoffset:var(--neon-end)}
@@ -241,20 +241,20 @@ body:has(.store-home) .store-header{height:var(--home-header-height)}
 .store-header .header-neon-track .neon-runner{
   x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);
   rx:21px;ry:21px;fill:none;stroke-linecap:round;
-  animation:mola-neon-orbit 2.2s linear infinite;
+  animation:mola-neon-orbit 8s linear infinite;
 }
 .store-header .header-neon-track .neon-aura{
-  stroke:#00ff86;stroke-width:2;stroke-opacity:.35;
+  stroke:#00ff86;stroke-width:2;stroke-opacity:.25;
   stroke-dasharray:20 980;--neon-start:0;--neon-end:-1000;
   filter:blur(1.5px);
 }
 .store-header .header-neon-track .neon-trail{
-  stroke:#00ff85;stroke-width:1;stroke-opacity:.9;
+  stroke:#00ff85;stroke-width:1;stroke-opacity:.48;
   stroke-dasharray:20 980;--neon-start:0;--neon-end:-1000;
-  filter:drop-shadow(0 0 1.5px #00ff80);
+  filter:drop-shadow(0 0 1px #00ff80);
 }
 .store-header .header-neon-track .neon-body{
-  stroke:#55ffbf;stroke-width:1;
+  stroke:#55ffbf;stroke-width:1;stroke-opacity:.85;
   stroke-dasharray:9 991;--neon-start:-11;--neon-end:-1011;
   filter:drop-shadow(0 0 1px #23ff9b);
 }
