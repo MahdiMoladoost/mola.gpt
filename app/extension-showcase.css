@@ -1,0 +1,19 @@
+/* Dedicated extension showcase; independent from local background and purchase customizations. */
+.store-home #extension.plugin-section{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:stretch;gap:0;border-radius:26px;border:1px solid #34796a;background:linear-gradient(145deg,#102d30ef,#071b22ed);box-shadow:0 20px 55px #0005;overflow:hidden}
+.store-home #extension .plugin-copy{padding:clamp(24px,3.2vw,48px);align-self:center;min-width:0}
+.store-home #extension .plugin-copy h2{font-size:clamp(26px,2.7vw,43px);line-height:1.55;margin:14px 0 12px;color:#edfff8}
+.store-home #extension .plugin-copy>p{font-size:14px;line-height:1.95;color:#b5d4cb}
+.store-home #extension .plugin-features{gap:12px;margin:22px 0}
+.store-home #extension .plugin-features>div{padding:10px 12px;border:1px solid #32625780;border-radius:13px;background:#0b252a90}
+.store-home #extension .plugin-features strong{color:#eafff6}
+.store-home #extension .plugin-features small{font-size:12px}
+.store-home #extension .plugin-copy .store-actions{margin-top:20px;gap:10px}
+.store-home #extension .plugin-copy .store-btn{border-radius:14px;padding:10px 18px;font-size:13px}
+.store-home #extension .extension-showcase{margin:0;padding:16px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;border:0;border-inline-start:1px solid #31584e;background:radial-gradient(ellipse at 30% 20%,#174b3e,#071c22 75%)}
+.extension-showcase .extension-art-frame{aspect-ratio:3/2;display:grid;place-items:center;overflow:hidden;border-radius:18px;border:1px solid #3c8d7666;background:#061b20;box-shadow:0 12px 32px #0005}
+.extension-showcase .extension-art{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:3/2;object-fit:contain}
+.extension-showcase .extension-art-placeholder{padding:22px;text-align:center;color:#aacac0;font-size:13px}
+.extension-showcase .extension-art-caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;color:#b1e5d5;font-size:12px;padding:4px 5px}
+.extension-showcase .extension-art-caption small{font-size:11px;color:#a6c4bb}
+@media(max-width:900px){.store-home #extension.plugin-section{grid-template-columns:minmax(0,1fr)}.store-home #extension .extension-showcase{border-inline-start:0;border-top:1px solid #31584e;padding:12px}.store-home #extension .plugin-copy{padding:22px}.store-home #extension .plugin-features{gap:8px}.store-home #extension .plugin-copy h2{font-size:30px}}
+@media(max-width:420px){.store-home #extension .plugin-copy{padding:16px}.store-home #extension .plugin-copy h2{font-size:25px}.store-home #extension .plugin-copy .store-btn{padding:9px 12px;font-size:12px}.extension-showcase .extension-art-frame{border-radius:12px}}
