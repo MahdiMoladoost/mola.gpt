@@ -2,6 +2,12 @@ import type {Metadata} from "next";import Link from "next/link";import "./global
 export const metadata:Metadata={title:"مولا جی‌پی‌تی | MolaGPT",description:"پیش‌نمایش فروشگاه خدمات هوش مصنوعی مولا جی‌پی‌تی",robots:{index:false,follow:false},icons:{icon:"/art/mola-mark.svg"}};
 export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="fa" dir="rtl"><body><header className="store-header">
   <div className="store-nav shell">
+    <svg className="header-neon-track" aria-hidden="true" focusable="false">
+      <rect className="neon-runner neon-aura" pathLength={1000}/>
+      <rect className="neon-runner neon-trail" pathLength={1000}/>
+      <rect className="neon-runner neon-body" pathLength={1000}/>
+      <rect className="neon-runner neon-core" pathLength={1000}/>
+    </svg>
     <Link className="store-brand" href="/" aria-label="صفحه اصلی مولا جی‌پی‌تی"><StoreBrandMark/><span>مولا جی‌پی‌تی<small>MolaGPT</small></span></Link>
     <nav aria-label="منوی اصلی">
       <Link href="/#products">محصولات</Link>

@@ -228,17 +228,44 @@ body:has(.store-home) .store-header{height:var(--home-header-height)}
 @media(prefers-reduced-motion:reduce){.showcase.has-cinematic .store-btn{transition:none}}
 
 /* MolaGPT navigation — animated perimeter, independent of the hero artwork. */
-@property --mola-neon-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes mola-neon-orbit{to{--mola-neon-angle:360deg}}
-.store-header .store-nav{position:relative;isolation:isolate;border-color:#24665b}
-.store-header .store-nav::before{
-  content:"";position:absolute;inset:-1px;padding:2px;border-radius:inherit;pointer-events:none;
-  background:conic-gradient(from var(--mola-neon-angle),#16725d 0deg,#16725d 215deg,#24ffb7 260deg,#e1fff6 280deg,#24ffb7 291deg,#16725d 330deg);
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
-  animation:mola-neon-orbit 4s linear infinite;filter:drop-shadow(0 0 5px #21f4b9);
+/* Constant-speed light runner: normalized SVG stroke length follows the real rounded frame. */
+@keyframes mola-neon-orbit{
+  from{stroke-dashoffset:var(--neon-start)}
+  to{stroke-dashoffset:var(--neon-end)}
 }
-.store-header .store-nav::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 16px #10e4a126,inset 0 0 12px #10e4a10d}
+.store-header .store-nav{position:relative;isolation:isolate;border-color:#208773}
+.store-header .header-neon-track{
+  position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);
+  display:block;overflow:visible;pointer-events:none;z-index:3;direction:ltr;
+}
+.store-header .header-neon-track .neon-runner{
+  x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);
+  rx:21px;ry:21px;fill:none;stroke-linecap:round;
+  animation:mola-neon-orbit 2.2s linear infinite;
+}
+.store-header .header-neon-track .neon-aura{
+  stroke:#00ff86;stroke-width:7;stroke-opacity:.55;
+  stroke-dasharray:100 900;--neon-start:0;--neon-end:-1000;
+  filter:blur(5px) drop-shadow(0 0 7px #00ff80);
+}
+.store-header .header-neon-track .neon-trail{
+  stroke:#00ff85;stroke-width:4.5;stroke-opacity:.95;
+  stroke-dasharray:100 900;--neon-start:0;--neon-end:-1000;
+  filter:drop-shadow(0 0 5px #00ff80);
+}
+.store-header .header-neon-track .neon-body{
+  stroke:#55ffbf;stroke-width:3.5;
+  stroke-dasharray:48 952;--neon-start:-52;--neon-end:-1052;
+  filter:drop-shadow(0 0 4px #23ff9b);
+}
+.store-header .header-neon-track .neon-core{
+  stroke:#f2fffa;stroke-width:3;stroke-opacity:1;
+  stroke-dasharray:12 988;--neon-start:-88;--neon-end:-1088;
+  filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #00ff9a);
+}
+.store-header .store-nav::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 18px #00ff8c26,inset 0 0 9px #0ef5a315}
+@media(max-width:760px){.store-header .header-neon-track .neon-runner{rx:15px;ry:15px}}
+@media(prefers-reduced-motion:reduce){.store-header .header-neon-track{display:none}.store-header .header-neon-track .neon-runner{animation:none}}
 .store-header .store-nav nav{font-weight:500;gap:clamp(8px,1.3vw,23px)}
 .store-header .store-nav nav a{white-space:nowrap;position:relative}
 .store-header .store-nav nav a:hover,.store-header .store-nav nav a:focus-visible{color:#52ffbb;background:#0c392f}
@@ -270,4 +297,4 @@ body:has(.store-home) .store-header{height:var(--home-header-height)}
   .store-header .header-actions{grid-column:1;grid-row:2;justify-self:center;margin:0}
   .store-header .store-nav nav{grid-column:1;grid-row:3;justify-content:flex-start;gap:12px;width:100%;padding-block:3px}
 }
-@media(prefers-reduced-motion:reduce){.store-header .store-nav::before{animation:none}}
+
