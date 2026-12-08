@@ -4,3 +4,52 @@
 
 /* Self-hosted Persian typography from NoorVista. */
 @font-face{font-family:Shabnam;src:url('/fonts/Shabnam.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}body{font-family:Shabnam,Tahoma,Arial,sans-serif;letter-spacing:0}button,input,textarea,select{font-family:inherit}.store-brand,.hero-copy h1,.store-heading h2,.plugin-copy h2,.price,.mini-price{letter-spacing:0}.hero-copy h1{line-height:1.55}.store-heading h2,.plugin-copy h2{line-height:1.6}.store-nav nav{font-size:14px}.product-body h3{line-height:1.65}.price,.mini-price{font-variant-numeric:tabular-nums}@media(max-width:760px){.store-nav nav{font-size:12px}.hero-copy h1{letter-spacing:0}}
+
+/* Header and hero: compact storefront layout; independent of artwork selection. */
+.store-header { background: #fff; box-shadow: 0 3px 18px #123b3010; }
+.store-nav { min-height: 72px; gap: clamp(12px, 1.8vw, 26px); }
+.store-nav .store-brand { font-size: 19px; gap: 9px; color: #12392e; }
+.store-nav .store-brand img { width: 40px; height: 40px; }
+.store-nav nav { flex: 1; justify-content: center; gap: clamp(12px, 1.7vw, 25px); font-size: 13px; }
+.store-nav nav a { padding-block: 10px; transition: color .18s; }
+.store-nav .search-link { flex: 0 1 190px; margin-inline-start: 0; min-width: 0; min-height: 42px; border-radius: 11px; background: #f5f8f7; border-color: #e2ebe6; }
+.store-nav .header-actions { gap: 12px; }
+.store-nav .subtle-link { color: #36594e; font-size: 12px; }
+.store-nav .gradient { background: linear-gradient(125deg,#08694f,#00906d); padding: 10px 17px; min-height: 42px; border-radius: 11px; font-size: 13px; }
+.store-home .showcase { margin-block: 20px 24px; min-height: 0; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(20px,4vw,60px); padding: clamp(24px,3vw,44px) clamp(28px,4vw,60px) 60px; border: 1px solid #e2eee8; border-radius: 24px; background: radial-gradient(ellipse at 12% 15%,#dcefe6 0%,transparent 55%),linear-gradient(115deg,#f8fcfa,#f0f7f4); }
+.showcase .hero-copy { padding: 0; }
+.showcase .kicker { font-size: 11px; background: #ffffffb8; border-color: #d3e6dc; padding: 5px 11px; }
+.showcase .hero-copy h1 { font-size: clamp(30px,3.3vw,49px); font-weight: 700; line-height: 1.55; margin: 14px 0 10px; color: #142e29; }
+.showcase .hero-copy h1 em { color: #087c5d; }
+.showcase .hero-copy p { margin: 0; font-size: clamp(14px,1.15vw,17px); line-height: 1.95; color: #52665f; }
+.showcase .store-actions { margin-top: 20px; gap: 10px; }
+.showcase .store-btn { min-height: 46px; padding: 10px 18px; border-radius: 11px; font-size: 13px; }
+.showcase .store-btn.dark { background: #087b5c; box-shadow: 0 5px 14px #087b5c22; }
+.showcase .store-btn.light { border-color: #cadfd4; color: #23483c; }
+.showcase .hero-note { margin-top: 15px; color: #536f64; font-size: 12px; }
+.showcase .showcase-art img { border-radius: 18px; box-shadow: 0 12px 30px #173a3020; }
+.showcase .slide-arrow { top: 50%; transform: translateY(-50%); width: 34px; height: 34px; color: #215849; border-color: #d6e5dc; }
+.showcase .slide-arrow.prev { right: 7px; }
+.showcase .slide-arrow.next { left: 7px; }
+.showcase .slide-dots { bottom: 13px; gap: 2px; }
+.showcase .slide-dots button { display: grid; place-items: center; width: 30px; height: 30px; background: transparent; }
+.showcase .slide-dots button::after { content: ""; width: 7px; height: 7px; border-radius: 10px; background: #a4b9af; }
+.showcase .slide-dots button.selected::after { width: 22px; background: #087b5c; }
+@media (max-width: 1150px) { .store-nav nav { gap: 14px; } .store-nav .search-link { display: none; } }
+@media (max-width: 760px) {
+  .store-nav { min-height: 0; padding-block: 10px 6px; gap: 8px; }
+  .store-nav .store-brand { font-size: 16px; }
+  .store-nav .store-brand img { width: 34px; height: 34px; }
+  .store-nav .gradient { min-height: 40px; font-size: 11px; padding: 8px 11px; }
+  .store-nav nav { flex: 0 0 100%; justify-content: flex-start; gap: 18px; font-size: 12px; scrollbar-width: thin; }
+  .store-nav nav a { padding-block: 7px; }
+  .store-home .showcase { grid-template-columns: minmax(0,1fr); margin-block: 12px 18px; padding: 20px 16px 51px; gap: 18px; border-radius: 18px; }
+  .showcase .hero-copy h1 { font-size: clamp(26px,7vw,36px); margin-block: 10px 8px; }
+  .showcase .hero-copy p { font-size: 14px; }
+  .showcase .store-actions { margin-top: 14px; }
+  .showcase .store-btn { padding-inline: 12px; font-size: 12px; }
+  .showcase .hero-note { margin-top: 12px; font-size: 11px; }
+  .showcase .showcase-art img { border-radius: 12px; }
+  .showcase .slide-dots { bottom: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .store-nav nav a { transition: none; } }
