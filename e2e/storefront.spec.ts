@@ -100,3 +100,19 @@ test("cinematic asset uses full-bleed desktop placement when installed", async (
   expect(box).not.toBeNull();expect(arrow).not.toBeNull();
   expect(box!.x+box!.width-arrow!.x-arrow!.width).toBeLessThan(45);
 });
+
+test("header and cinematic copy do not collide at wide viewports", async ({page})=>{
+  await page.goto("/");
+  const logo=await page.locator(".store-header .store-brand").boundingBox();
+  const nav=await page.locator(".store-header nav").boundingBox();
+  const actions=await page.locator(".store-header .header-actions").boundingBox();
+  expect(logo).not.toBeNull();expect(nav).not.toBeNull();expect(actions).not.toBeNull();
+  if(page.viewportSize()!.width>900){
+    expect(logo!.x).toBeGreaterThanOrEqual(nav!.x+nav!.width-1);
+    expect(nav!.x).toBeGreaterThanOrEqual(actions!.x+actions!.width-1);
+  }
+  const heading=await page.locator(".showcase h1").boundingBox();
+  const arrow=await page.locator(".showcase .slide-arrow.prev").boundingBox();
+  expect(heading).not.toBeNull();expect(arrow).not.toBeNull();
+  if(page.viewportSize()!.width>760)expect(heading!.x+heading!.width).toBeLessThanOrEqual(arrow!.x+1);
+});
