@@ -1,3 +1,7 @@
+# SDS 1.0.1 — mola.gpt
+قبل از تغییر، حساب MahdiMoladoost، مجوز، شاخه main و HEAD واقعی را بررسی کن. ابتدا [SDS](docs/SDS_RULES.md)، [قواعد مالک](docs/OWNER_RULES.md)، [وضعیت](docs/PROJECT_STATUS.json)، [هندآف](docs/CURRENT_HANDOFF.md)، [نقشه راه](docs/ROADMAP.md)، [وظایف](docs/BACKLOG.md) را بخوان. تمام ابزارها همین مرجع را اجرا کنند. تصمیم اختصاصی صریح و تاریخ‌دار در دامنه خودش مقدم؛ در نبود دستور مشخص برای مرحله جدید، گزینه بده و منتظر انتخاب بمان. این مهاجرت بدون Deploy است. هندآف را جایگزین کن، نه append. حذف فایل تنها با شاهد و تست.
+
+## قواعد پیشین (حفظ کامل)
 # Project Agent Instructions
 
 پیش از تغییر، [README](README.md)، [نقشه راه](docs/ROADMAP.md) و [هندآف](docs/CURRENT_HANDOFF.md) را بخوانید؛ قوانین موجود پروژه پابرجا هستند.

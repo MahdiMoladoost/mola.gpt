@@ -1,0 +1,27 @@
+{
+  "sds_version": "1.0.1",
+  "repository": "MahdiMoladoost/mola.gpt",
+  "target_branch": "main",
+  "updated_at": "2026-12-15",
+  "phase": "Preview storefront / roadmap verification",
+  "active_task": "SDS-NEXT-PRODUCT-QA",
+  "status": "PLANNED",
+  "source_sha": "516292510746da1c62b1a065b0a48818db1dba56",
+  "tested_sha": null,
+  "deployed_sha": null,
+  "qa": "NOT_RUN",
+  "evidence": "https://github.com/MahdiMoladoost/mola.gpt/blob/516292510746da1c62b1a065b0a48818db1dba56/docs/CURRENT_HANDOFF.md",
+  "blockers": [
+    "Product QA / current live not independently verified"
+  ],
+  "next_action": "ممیزی وضعیت واقعی سورس و وابستگی‌ها، QA موبایل/دسترس‌پذیری و CI؛ سپس مراحل OTP، RBAC، PostgreSQL و سرویس تجاری طبق ROADMAP و انتخاب مالک.",
+  "document_aliases": {},
+  "documentation_migration": {
+    "base_sha": "516292510746da1c62b1a065b0a48818db1dba56",
+    "standard_sha": "d220a37f29353090737423d9ffdefaade1c71f8f",
+    "scope": "documents and adapters",
+    "integration": "MAIN_READBACK_REQUIRED",
+    "product_qa": "NOT_RUN",
+    "deployment": "NOT_AUTHORIZED"
+  }
+}
